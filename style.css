@@ -1,0 +1,499 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #18253b;
+}
+
+/* HEADER */
+
+.header {
+  height: 125px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 33px;
+  gap: 22px;
+  border-bottom: 1px solid #e9ebef;
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+  background: linear-gradient(140deg, #173568, #456ee5);
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  box-shadow: 0 8px 20px #315ed82a;
+}
+
+.brand h3 {
+  font-size: 19px;
+  letter-spacing: 0.5px;
+}
+
+.brand h3 span {
+  color: #4167c9;
+}
+
+.brand p {
+  color: #9299a5;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-top: 9px;
+}
+
+/* MAIN */
+
+main {
+  max-width: 760px;
+  margin: 36px auto;
+  padding: 0 29px;
+}
+
+/* HERO SECTION */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 690px;
+  padding: 75px 45px;
+  border-radius: 37px;
+  color: white;
+
+  background:
+    radial-gradient(
+      circle at 95% 12%,
+      #345b9b 0%,
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #101e35,
+      #1a3459 65%,
+      #142a4b
+    );
+
+  box-shadow: 0 20px 45px #172c4a18;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -160px;
+  bottom: -220px;
+  border: 75px solid #ffffff05;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: #e9cd80;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 61px;
+  line-height: 1.35;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.hero h1 span {
+  color: #f1ca70;
+}
+
+.description {
+  font-size: 21px;
+  color: #d3dbea;
+  line-height: 2.1;
+  margin-bottom: 45px;
+}
+
+.button-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.check-btn {
+  border: none;
+  padding: 25px 28px;
+  border-radius: 19px;
+  color: white;
+  background: linear-gradient(110deg, #4267ed, #2853d4);
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #0002;
+}
+
+.check-btn:hover {
+  filter: brightness(1.1);
+}
+
+.hand {
+  color: #1bd58b;
+  font-size: 65px;
+}
+
+.secure {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #aab7ca;
+  font-size: 17px;
+}
+
+.secure i {
+  color: #36d4a2;
+  font-size: 13px;
+  box-shadow: 0 0 0 7px #36d4a21c;
+  border-radius: 50%;
+}
+
+.demo-mark {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #dce5f7;
+  border: 1px solid #ffffff50;
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+/* CHECK FORM */
+
+.checker {
+  display: none;
+  margin-top: 30px;
+  background: white;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 8px 30px #0000000c;
+}
+
+.checker h2 {
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.checker label {
+  display: block;
+  margin: 17px 0 8px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.checker input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #dce1ea;
+  border-radius: 11px;
+  font-size: 16px;
+  outline-color: #4167dc;
+}
+
+.checker button {
+  width: 100%;
+  padding: 17px;
+  margin-top: 22px;
+  background: #315bd8;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+  padding: 12px;
+  line-height: 1.7;
+  font-weight: bold;
+}
+
+/* UPDATES */
+
+.updates {
+  margin-top: 65px;
+}
+
+.section-label {
+  color: #858d9c;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 38px;
+}
+
+.heading-row h2 {
+  font-size: 35px;
+  letter-spacing: -0.7px;
+}
+
+.records {
+  background: #e9edf8;
+  color: #68758a;
+  padding: 14px 19px;
+  border-radius: 30px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* WINNER CARDS */
+
+.winner-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 35px 28px;
+  background: white;
+  border-radius: 27px;
+  margin-bottom: 27px;
+  min-height: 240px;
+  box-shadow: 0 8px 30px #17243a0c;
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  min-width: 130px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b4c9e9, #5477ae);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 6px solid white;
+  outline: 2px solid #e6e9ef;
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.avatar.two {
+  background: linear-gradient(135deg, #e9c4db, #a66c96);
+}
+
+.avatar.three {
+  background: linear-gradient(135deg, #bce4d9, #459b87);
+}
+
+.winner-info {
+  flex: 1;
+}
+
+.verified {
+  display: inline-block;
+  background: #e9f7f0;
+  color: #36866a;
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.winner-info h3 {
+  font-size: 27px;
+  margin-top: 16px;
+  margin-bottom: 15px;
+}
+
+.winner-info p {
+  color: #8b919b;
+  font-size: 17px;
+  margin-top: 13px;
+}
+
+.winner-info p b {
+  color: #354256;
+}
+
+.winner-info strong {
+  color: #16865e;
+  font-size: 21px;
+  margin-left: 10px;
+}
+
+/* WHATSAPP BUTTON */
+
+.whatsapp {
+  position: fixed;
+  bottom: 28px;
+  right: 25px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  padding: 23px 26px;
+  border-radius: 27px;
+
+  background: linear-gradient(110deg, #19cc71, #079e60);
+  color: white;
+  text-decoration: none;
+
+  box-shadow: 0 12px 28px #009b6040;
+}
+
+.whatsapp i {
+  font-size: 43px;
+}
+
+.whatsapp b {
+  display: block;
+  font-size: 19px;
+}
+
+.whatsapp small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9099a8;
+  font-size: 12px;
+}
+
+/* MOBILE SCREEN */
+
+@media (max-width: 600px) {
+  .header {
+    height: 125px;
+    padding: 0 33px;
+    gap: 22px;
+  }
+
+  main {
+    padding: 0 29px;
+    margin-top: 36px;
+  }
+
+  .hero {
+    min-height: 690px;
+    padding: 75px 45px;
+    border-radius: 37px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+    line-height: 1.95;
+    letter-spacing: -1px;
+  }
+
+  .description {
+    font-size: 19px;
+    line-height: 2.5;
+  }
+
+  .check-btn {
+    padding: 24px 27px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .hand {
+    font-size: 49px;
+  }
+
+  .winner-card {
+    padding: 27px 20px;
+    gap: 20px;
+    min-height: 220px;
+  }
+
+  .avatar {
+    width: 115px;
+    height: 115px;
+    min-width: 115px;
+  }
+
+  .winner-info h3 {
+    font-size: 24px;
+  }
+
+  .winner-info p {
+    font-size: 15px;
+  }
+
+  .heading-row h2 {
+    font-size: 29px;
+  }
+
+  .records {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+
+  .whatsapp {
+    right: 24px;
+    bottom: 25px;
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding: 65px 27px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .winner-card {
+    gap: 14px;
+    padding: 20px 13px;
+  }
+
+  .avatar {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+    font-size: 32px;
+  }
+
+  .winner-info p {
+    font-size: 13px;
+  }
+
+  .heading-row h2 {
+    font-size: 24px;
+  }
+}

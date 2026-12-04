@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Draw</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">LD</div>
+    <div class="brand">
+      <h3>LUCKY <span>DRAW</span></h3>
+      <p>WINNER VERIFICATION</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="demo-mark">Verified</div>
+
+      <div class="eyebrow">
+        OFFICIAL WINNER RECORDS
+      </div>
+
+      <h1>
+        Check Your<br>
+        <span>Winning Status</span>
+      </h1>
+
+      <p class="description">
+        Enter the exact mobile number and ticket
+        number registered to check a winner record.
+      </p>
+
+      <div class="button-area">
+        <button class="check-btn" type="button" onclick="openChecker()">
+          CHECK YOUR TICKET
+        </button>
+
+        <span class="hand">
+          <i class="fa-regular fa-hand-point-left"></i>
+        </span>
+      </div>
+
+      <div class="secure">
+        <i class="fa-solid fa-circle"></i>
+        Sample record verification
+      </div>
+    </section>
+
+    <!-- CHECKER -->
+    <section class="checker" id="checker">
+      <h2>Check Your Ticket</h2>
+
+      <label for="mobile">mobile number</label>
+      <input
+        type="tel"
+        id="mobile"
+        placeholder="Enter Mobile Number"
+      >
+
+      <label for="ticket">Lottery Number</label>
+      <input
+        type="text"
+        id="ticket"
+        placeholder="Enter Lottery Number"
+      >
+
+      <button type="button" onclick="checkResult()">
+        CHECK RESULT
+      </button>
+
+      <div id="result"></div>
+    </section>
+
+    <!-- RECENT WINNERS -->
+    <section class="updates">
+      <div class="section-label">
+        LATEST UPDATES
+      </div>
+
+      <div class="heading-row">
+        <h2>Recent Winners</h2>
+        <span class="records">
+          30 Records
+        </span>
+      </div>
+
+      <div class="winner-card">
+        <div class="avatar">A</div>
+        <div class="winner-info">
+          <span class="verified">
+            SAMPLE WINNER
+          </span>
+
+          <h3>Ashok</h3>
+
+          <p>
+            Ticket <b>708512</b>
+          </p>
+
+          <p>
+            Sample Amount
+            <strong>12 Lakh</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="winner-card">
+        <div class="avatar two">R</div>
+        <div class="winner-info">
+          <span class="verified">
+            SAMPLE WINNER
+          </span>
+
+          <h3>Rahul</h3>
+
+          <p>
+            Ticket <b>452781</b>
+          </p>
+
+          <p>
+            Sample Amount
+            <strong>5 Lakh</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="winner-card">
+        <div class="avatar three">S</div>
+        <div class="winner-info">
+          <span class="verified">
+            SAMPLE WINNER
+          </span>
+
+          <h3>Sara</h3>
+
+          <p>
+            Ticket <b>923456</b>
+          </p>
+
+          <p>
+            Sample Amount
+            <strong>2 Lakh</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- WHATSAPP -->
+  <a
+    class="whatsapp"
+    href="https://wa.me/923299835165"
+    target="_blank"
+    rel="noopener"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+    <div>
+      <b>Chat with Us</b>
+      <small>We're here to help</small>
+    </div>
+  </a>
+
+  <footer>
+    Fictional demo website. Sample records are not real prize claims.
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
