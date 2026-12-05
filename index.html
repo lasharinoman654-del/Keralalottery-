@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Lucky Draw</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -171,8 +171,52 @@
   </a>
 
   <footer>
-    © 2026 Lucky Draw. All Rights Reserved.
+    Fictional demo website. Sample records are not real prize claims.
   </footer>
+
+  <!-- WINNER POPUP MODAL (SAME TO SAME AS SCREENSHOT) -->
+  <div id="winnerModal" class="winner-modal-overlay" onclick="closeWinnerModal(event)">
+    <div class="winner-modal-box">
+      <button type="button" class="winner-modal-top-btn" onclick="forceCloseWinnerModal()">
+        <span>Check Result</span>
+        <span class="arrow-icon">&rarr;</span>
+      </button>
+
+      <div class="winner-modal-inner">
+        <div class="winner-photo-wrap">
+          <img id="popupPhoto" src="" alt="Winner Photo">
+          <div id="popupPhotoFallback" class="winner-photo-fallback">W</div>
+        </div>
+
+        <div class="winner-matched-badge">WINNER RECORD MATCHED</div>
+
+        <h2 id="popupName" class="winner-modal-name">Winner Name</h2>
+        <p class="winner-modal-sub">Congratulations! You are a winner.</p>
+
+        <div class="winner-details-grid">
+          <div class="winner-detail-card">
+            <span class="detail-label">Ticket Number</span>
+            <strong id="popupTicket" class="detail-value">000000</strong>
+          </div>
+
+          <div class="winner-detail-card">
+            <span class="detail-label">Registered Mobile</span>
+            <strong id="popupMobile" class="detail-value">******0000</strong>
+          </div>
+
+          <div class="winner-detail-card amount-card">
+            <span class="detail-label">Winning Amount</span>
+            <strong id="popupAmount" class="detail-value green-amount">0 Lakh</strong>
+          </div>
+
+          <div class="winner-detail-card">
+            <span class="detail-label">Tax Amount</span>
+            <strong id="popupTax" class="detail-value">₹0</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="script.js"></script>
 </body>
