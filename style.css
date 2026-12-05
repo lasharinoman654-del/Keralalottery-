@@ -7,39 +7,40 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   background: #f5f6fa;
   color: #18253b;
+  overflow-x: hidden;
 }
 
 /* HEADER */
 
 .header {
-  height: 125px;
+  height: 95px;
   background: #fff;
   display: flex;
   align-items: center;
-  padding: 0 33px;
-  gap: 22px;
+  padding: 0 24px;
+  gap: 16px;
   border-bottom: 1px solid #e9ebef;
 }
 
 .logo {
-  width: 68px;
-  height: 68px;
+  width: 56px;
+  height: 56px;
   background: linear-gradient(140deg, #173568, #456ee5);
-  border-radius: 19px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 25px;
+  font-size: 22px;
   font-weight: bold;
   box-shadow: 0 8px 20px #315ed82a;
 }
 
 .brand h3 {
-  font-size: 19px;
+  font-size: 18px;
   letter-spacing: 0.5px;
 }
 
@@ -49,18 +50,18 @@ body {
 
 .brand p {
   color: #9299a5;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: bold;
-  letter-spacing: 3px;
-  margin-top: 9px;
+  letter-spacing: 2.5px;
+  margin-top: 6px;
 }
 
 /* MAIN */
 
 main {
   max-width: 760px;
-  margin: 36px auto;
-  padding: 0 29px;
+  margin: 26px auto;
+  padding: 0 20px;
 }
 
 /* HERO SECTION */
@@ -68,9 +69,9 @@ main {
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 690px;
-  padding: 75px 45px;
-  border-radius: 37px;
+  min-height: 560px;
+  padding: 55px 35px;
+  border-radius: 30px;
   color: white;
 
   background:
@@ -92,28 +93,28 @@ main {
 .hero::before {
   content: "";
   position: absolute;
-  width: 420px;
-  height: 420px;
-  right: -160px;
-  bottom: -220px;
-  border: 75px solid #ffffff05;
+  width: 380px;
+  height: 380px;
+  right: -150px;
+  bottom: -200px;
+  border: 65px solid #ffffff05;
   border-radius: 50%;
   pointer-events: none;
 }
 
 .eyebrow {
   color: #e9cd80;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: bold;
-  letter-spacing: 4px;
-  margin-bottom: 40px;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
 }
 
 .hero h1 {
-  font-size: 61px;
-  line-height: 1.35;
-  letter-spacing: -2px;
-  margin-bottom: 25px;
+  font-size: 52px;
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
   position: relative;
 }
 
@@ -122,10 +123,10 @@ main {
 }
 
 .description {
-  font-size: 21px;
+  font-size: 18px;
   color: #d3dbea;
-  line-height: 2.1;
-  margin-bottom: 45px;
+  line-height: 1.75;
+  margin-bottom: 36px;
 }
 
 .button-area {
@@ -136,11 +137,11 @@ main {
 
 .check-btn {
   border: none;
-  padding: 25px 28px;
-  border-radius: 19px;
+  padding: 20px 24px;
+  border-radius: 16px;
   color: white;
   background: linear-gradient(110deg, #4267ed, #2853d4);
-  font-size: 19px;
+  font-size: 17px;
   font-weight: bold;
   cursor: pointer;
   box-shadow: 0 8px 20px #0002;
@@ -152,34 +153,34 @@ main {
 
 .hand {
   color: #1bd58b;
-  font-size: 65px;
+  font-size: 50px;
 }
 
 .secure {
-  margin-top: 40px;
+  margin-top: 32px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   color: #aab7ca;
-  font-size: 17px;
+  font-size: 15px;
 }
 
 .secure i {
   color: #36d4a2;
-  font-size: 13px;
-  box-shadow: 0 0 0 7px #36d4a21c;
+  font-size: 11px;
+  box-shadow: 0 0 0 6px #36d4a21c;
   border-radius: 50%;
 }
 
 .demo-mark {
   position: absolute;
-  right: 20px;
-  top: 20px;
+  right: 18px;
+  top: 18px;
   font-size: 9px;
   letter-spacing: 1.5px;
   color: #dce5f7;
   border: 1px solid #ffffff50;
-  padding: 7px 10px;
+  padding: 6px 10px;
   border-radius: 20px;
 }
 
@@ -187,28 +188,29 @@ main {
 
 .checker {
   display: none;
-  margin-top: 30px;
+  margin-top: 24px;
   background: white;
   border-radius: 22px;
-  padding: 30px;
+  padding: 26px;
   box-shadow: 0 8px 30px #0000000c;
 }
 
 .checker h2 {
-  font-size: 26px;
-  margin-bottom: 22px;
+  font-size: 24px;
+  margin-bottom: 18px;
 }
 
 .checker label {
   display: block;
-  margin: 17px 0 8px;
+  margin: 15px 0 7px;
   font-weight: bold;
   font-size: 14px;
+  text-transform: capitalize;
 }
 
 .checker input {
   width: 100%;
-  padding: 16px;
+  padding: 15px;
   border: 1px solid #dce1ea;
   border-radius: 11px;
   font-size: 16px;
@@ -217,8 +219,8 @@ main {
 
 .checker button {
   width: 100%;
-  padding: 17px;
-  margin-top: 22px;
+  padding: 16px;
+  margin-top: 20px;
   background: #315bd8;
   color: white;
   border: 0;
@@ -229,44 +231,46 @@ main {
 }
 
 #result {
-  margin-top: 20px;
-  padding: 12px;
-  line-height: 1.7;
+  margin-top: 16px;
+  padding: 8px 4px;
+  line-height: 1.6;
   font-weight: bold;
+  font-size: 15px;
 }
 
 /* UPDATES */
 
 .updates {
-  margin-top: 65px;
+  margin-top: 50px;
 }
 
 .section-label {
   color: #858d9c;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: bold;
-  letter-spacing: 4px;
-  margin-bottom: 22px;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
 }
 
 .heading-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 38px;
+  margin-bottom: 28px;
 }
 
 .heading-row h2 {
-  font-size: 35px;
+  font-size: 30px;
   letter-spacing: -0.7px;
 }
 
 .records {
   background: #e9edf8;
   color: #68758a;
-  padding: 14px 19px;
+  padding: 10px 16px;
   border-radius: 30px;
   font-weight: bold;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -275,28 +279,27 @@ main {
 .winner-card {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 35px 28px;
+  gap: 20px;
+  padding: 26px 22px;
   background: white;
-  border-radius: 27px;
-  margin-bottom: 27px;
-  min-height: 240px;
+  border-radius: 24px;
+  margin-bottom: 20px;
   box-shadow: 0 8px 30px #17243a0c;
 }
 
 .avatar {
-  width: 130px;
-  height: 130px;
-  min-width: 130px;
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
   border-radius: 50%;
   background: linear-gradient(135deg, #b4c9e9, #5477ae);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 6px solid white;
+  border: 5px solid white;
   outline: 2px solid #e6e9ef;
   color: white;
-  font-size: 48px;
+  font-size: 38px;
   font-weight: bold;
 }
 
@@ -316,23 +319,23 @@ main {
   display: inline-block;
   background: #e9f7f0;
   color: #36866a;
-  padding: 9px 14px;
+  padding: 7px 12px;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: bold;
   letter-spacing: 0.5px;
 }
 
 .winner-info h3 {
-  font-size: 27px;
-  margin-top: 16px;
-  margin-bottom: 15px;
+  font-size: 23px;
+  margin-top: 12px;
+  margin-bottom: 10px;
 }
 
 .winner-info p {
   color: #8b919b;
-  font-size: 17px;
-  margin-top: 13px;
+  font-size: 15px;
+  margin-top: 8px;
 }
 
 .winner-info p b {
@@ -341,24 +344,24 @@ main {
 
 .winner-info strong {
   color: #16865e;
-  font-size: 21px;
-  margin-left: 10px;
+  font-size: 18px;
+  margin-left: 8px;
 }
 
 /* WHATSAPP BUTTON */
 
 .whatsapp {
   position: fixed;
-  bottom: 28px;
-  right: 25px;
-  z-index: 1000;
+  bottom: 20px;
+  right: 18px;
+  z-index: 900;
 
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 12px;
 
-  padding: 23px 26px;
-  border-radius: 27px;
+  padding: 15px 20px;
+  border-radius: 22px;
 
   background: linear-gradient(110deg, #19cc71, #079e60);
   color: white;
@@ -368,132 +371,379 @@ main {
 }
 
 .whatsapp i {
-  font-size: 43px;
+  font-size: 34px;
 }
 
 .whatsapp b {
   display: block;
-  font-size: 19px;
+  font-size: 16px;
 }
 
 .whatsapp small {
   display: block;
-  margin-top: 5px;
-  font-size: 12px;
+  margin-top: 3px;
+  font-size: 11px;
 }
 
 /* FOOTER */
 
 footer {
   text-align: center;
-  padding: 30px;
+  padding: 25px 20px 95px;
   color: #9099a8;
   font-size: 12px;
 }
 
-/* MOBILE SCREEN */
+/* =========================================================
+   WINNER POPUP MODAL (EXACT SAME AS SCREENSHOT)
+   ========================================================= */
+
+.winner-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 30, 48, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.winner-modal-overlay.active {
+  display: flex;
+  animation: popupFadeIn 0.25s ease-out;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.winner-modal-box {
+  width: 100%;
+  max-width: 390px;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.winner-modal-top-btn {
+  width: 100%;
+  background: linear-gradient(90deg, #2b54d8, #3560e4);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 15px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 16px rgba(43, 84, 216, 0.25);
+}
+
+.winner-modal-top-btn .arrow-icon {
+  position: absolute;
+  right: 22px;
+  font-size: 16px;
+}
+
+.winner-modal-inner {
+  background: #f4faf7;
+  border: 1px solid #e3efe9;
+  border-radius: 22px;
+  padding: 24px 16px 18px;
+  text-align: center;
+}
+
+.winner-photo-wrap {
+  width: 102px;
+  height: 102px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  padding: 4px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.winner-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: none;
+}
+
+.winner-photo-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2b54d8, #1a3459);
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.winner-matched-badge {
+  display: inline-block;
+  background: #e2f5ea;
+  color: #1b7e50;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.winner-modal-name {
+  font-size: 25px;
+  font-weight: 800;
+  color: #162136;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.winner-modal-sub {
+  font-size: 14px;
+  color: #6b7688;
+  margin-bottom: 20px;
+}
+
+.winner-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  text-align: left;
+}
+
+.winner-detail-card {
+  background: #ffffff;
+  border: 1px solid #e7edf2;
+  border-radius: 14px;
+  padding: 12px 13px;
+}
+
+.winner-detail-card.amount-card {
+  background: #eef9f3;
+  border-color: #d6efe2;
+}
+
+.detail-label {
+  display: block;
+  font-size: 11px;
+  color: #7d8796;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.detail-value {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #162136;
+  word-break: break-word;
+}
+
+.detail-value.green-amount {
+  color: #148454;
+  font-size: 18px;
+}
+
+/* =========================================================
+   ANDROID / MOBILE SCREEN RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 600px) {
   .header {
-    height: 125px;
-    padding: 0 33px;
-    gap: 22px;
+    height: 78px;
+    padding: 0 18px;
+    gap: 14px;
+  }
+
+  .logo {
+    width: 46px;
+    height: 46px;
+    font-size: 18px;
+    border-radius: 13px;
+  }
+
+  .brand h3 {
+    font-size: 16px;
+  }
+
+  .brand p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 4px;
   }
 
   main {
-    padding: 0 29px;
-    margin-top: 36px;
+    padding: 0 16px;
+    margin-top: 18px;
   }
 
   .hero {
-    min-height: 690px;
-    padding: 75px 45px;
-    border-radius: 37px;
+    min-height: auto;
+    padding: 42px 24px;
+    border-radius: 26px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    margin-bottom: 18px;
   }
 
   .hero h1 {
-    font-size: 43px;
-    line-height: 1.95;
-    letter-spacing: -1px;
+    font-size: 36px;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+    margin-bottom: 16px;
   }
 
   .description {
-    font-size: 19px;
-    line-height: 2.5;
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 26px;
   }
 
   .check-btn {
-    padding: 24px 27px;
-    font-size: 16px;
+    padding: 16px 20px;
+    font-size: 15px;
+    border-radius: 14px;
     white-space: nowrap;
   }
 
   .hand {
-    font-size: 49px;
+    font-size: 36px;
   }
 
-  .winner-card {
-    padding: 27px 20px;
-    gap: 20px;
-    min-height: 220px;
-  }
-
-  .avatar {
-    width: 115px;
-    height: 115px;
-    min-width: 115px;
-  }
-
-  .winner-info h3 {
-    font-size: 24px;
-  }
-
-  .winner-info p {
-    font-size: 15px;
-  }
-
-  .heading-row h2 {
-    font-size: 29px;
-  }
-
-  .records {
-    padding: 12px 15px;
+  .secure {
+    margin-top: 24px;
     font-size: 13px;
   }
 
+  .checker {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+
+  .checker h2 {
+    font-size: 20px;
+  }
+
+  .updates {
+    margin-top: 38px;
+  }
+
+  .heading-row h2 {
+    font-size: 24px;
+  }
+
+  .records {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .winner-card {
+    padding: 18px 16px;
+    gap: 15px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    font-size: 28px;
+    border-width: 3px;
+  }
+
+  .winner-info h3 {
+    font-size: 19px;
+    margin-top: 8px;
+    margin-bottom: 6px;
+  }
+
+  .winner-info p {
+    font-size: 13.5px;
+    margin-top: 5px;
+  }
+
+  .winner-info strong {
+    font-size: 16px;
+  }
+
   .whatsapp {
-    right: 24px;
-    bottom: 25px;
-    padding: 20px 24px;
+    right: 14px;
+    bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .whatsapp i {
+    font-size: 28px;
+  }
+
+  .whatsapp b {
+    font-size: 14px;
+  }
+
+  .whatsapp small {
+    font-size: 10px;
   }
 }
 
 @media (max-width: 380px) {
   .hero {
-    padding: 65px 27px;
+    padding: 36px 18px;
   }
 
   .hero h1 {
-    font-size: 38px;
+    font-size: 31px;
   }
 
-  .winner-card {
-    gap: 14px;
-    padding: 20px 13px;
+  .check-btn {
+    padding: 14px 16px;
+    font-size: 14px;
   }
 
-  .avatar {
-    width: 85px;
-    height: 85px;
-    min-width: 85px;
-    font-size: 32px;
+  .winner-modal-box {
+    padding: 14px 14px 18px;
+    border-radius: 24px;
   }
 
-  .winner-info p {
-    font-size: 13px;
+  .winner-modal-name {
+    font-size: 22px;
   }
 
-  .heading-row h2 {
-    font-size: 24px;
+  .detail-value {
+    font-size: 14.5px;
+  }
+
+  .detail-value.green-amount {
+    font-size: 16px;
   }
 }
