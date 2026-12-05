@@ -17,20 +17,30 @@ function openChecker() {
 function formatMaskedMobile(numStr) {
   const clean = String(numStr || "").trim();
   if (!clean) return "******0000";
-  if (clean.includes("*")) return clean; // Agar pehle se masked hai
+  if (clean.includes("*")) return clean;
   if (clean.length <= 4) return "******" + clean;
   return "******" + clean.slice(-4);
+}
+
+// Har tarah ke capital/small aur spelling variations ko read karne ke liye
+function getFieldValue(data, keys) {
+  for (const key of keys) {
+    if (data[key] !== undefined && data[key] !== null && String(data[key]).trim() !== "") {
+      return String(data[key]).trim();
+    }
+  }
+  return "";
 }
 
 function showWinnerModal(data, fallbackTicket, fallbackMobile) {
   const modal = document.getElementById("winnerModal");
 
-  const winnerName = data.name || data.winnerName || "Winner";
-  const ticketNum = data["WIN lottery"] || data["Win lottery"] || data.ticketNumber || fallbackTicket;
-  const rawMobile = data["mobile number"] || data.mobile || fallbackMobile;
-  const winAmount = data["winning amount"] || data.winningAmount || "0";
-  const taxAmt = data.taxAmount || data["tax amount"] || data.tax || "₹0";
-  const photoLink = data["image url"] || data.photoUrl || data.imageUrl || "";
+  const winnerName = getFieldValue(data, ["Name", "name", "winnerName"]) || "Winner";
+  const ticketNum = getFieldValue(data, ["Win lottrey", "WIN lottery", "Win lottery", "win lottery", "ticketNumber"]) || fallbackTicket;
+  const rawMobile = getFieldValue(data, ["Mobile number", "mobile number", "Mobile Number", "mobile"]) || fallbackMobile;
+  const winAmount = getFieldValue(data, ["winning amount", "Winning amount", "Winning Amount", "winningAmount"]) || "0";
+  const taxAmt = getFieldValue(data, ["tax Amount", "taxAmount", "tax amount", "Tax Amount", "tax"]) || "₹0";
+  const photoLink = getFieldValue(data, ["image url", "Image url", "Image URL", "photoUrl", "imageUrl"]);
 
   document.getElementById("popupName").textContent = winnerName;
   document.getElementById("popupTicket").textContent = ticketNum;
@@ -46,7 +56,6 @@ function showWinnerModal(data, fallbackTicket, fallbackMobile) {
     imgEl.style.display = "block";
     fallbackEl.style.display = "none";
 
-    // Agar image link load na ho to naam ka pehla harf dikhaye
     imgEl.onerror = () => {
       imgEl.style.display = "none";
       fallbackEl.textContent = winnerName.charAt(0).toUpperCase();
@@ -66,7 +75,6 @@ function forceCloseWinnerModal() {
 }
 
 function closeWinnerModal(event) {
-  // Sirf bahar (dark background) par click karne se popup band ho
   if (event.target.id === "winnerModal") {
     forceCloseWinnerModal();
   }
@@ -92,13 +100,20 @@ async function checkResult() {
     const matchedDoc = snapshot.docs.find(doc => {
       const data = doc.data();
 
-      const savedMobile = String(
-        data["mobile number"] ?? data.mobile ?? ""
-      ).trim();
+      const savedMobile = getFieldValue(data, [
+        "Mobile number",
+        "mobile number",
+        "Mobile Number",
+        "mobile"
+      ]);
 
-      const savedTicket = String(
-        data["WIN lottery"] ?? data["Win lottery"] ?? data.ticketNumber ?? ""
-      ).trim();
+      const savedTicket = getFieldValue(data, [
+        "Win lottrey",
+        "WIN lottery",
+        "Win lottery",
+        "win lottery",
+        "ticketNumber"
+      ]);
 
       return savedMobile === mobile && savedTicket === ticket;
     });
@@ -112,7 +127,6 @@ async function checkResult() {
     const data = matchedDoc.data();
     result.textContent = "";
 
-    // Same-to-Same Winner Popup Show Karein
     showWinnerModal(data, ticket, mobile);
 
   } catch (error) {
