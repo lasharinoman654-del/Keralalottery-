@@ -39,14 +39,22 @@ function showWinnerModal(data, fallbackTicket, fallbackMobile) {
   const ticketNum = getFieldValue(data, ["Win lottrey", "WIN lottery", "Win lottery", "win lottery", "ticketNumber"]) || fallbackTicket;
   const rawMobile = getFieldValue(data, ["Mobile number", "mobile number", "Mobile Number", "mobile"]) || fallbackMobile;
   const winAmount = getFieldValue(data, ["winning amount", "Winning amount", "Winning Amount", "winningAmount"]) || "0";
-  const taxAmt = getFieldValue(data, ["tax Amount", "taxAmount", "tax amount", "Tax Amount", "tax"]) || "₹0";
+  const taxAmt = "GST tax pending .....";
   const photoLink = getFieldValue(data, ["image url", "Image url", "Image URL", "photoUrl", "imageUrl"]);
 
   document.getElementById("popupName").textContent = winnerName;
   document.getElementById("popupTicket").textContent = ticketNum;
   document.getElementById("popupMobile").textContent = formatMaskedMobile(rawMobile);
   document.getElementById("popupAmount").textContent = winAmount;
-  document.getElementById("popupTax").textContent = taxAmt;
+
+  const taxEl = document.getElementById("popupTax");
+  taxEl.textContent = taxAmt;
+  taxEl.classList.add("red-tax-pending");
+
+  const taxCardEl = taxEl.closest(".winner-detail-card");
+  if (taxCardEl) {
+    taxCardEl.classList.add("tax-pending-card");
+  }
 
   const imgEl = document.getElementById("popupPhoto");
   const fallbackEl = document.getElementById("popupPhotoFallback");
