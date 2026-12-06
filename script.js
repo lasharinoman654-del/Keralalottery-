@@ -39,7 +39,20 @@ function showWinnerModal(data, fallbackTicket, fallbackMobile) {
   const ticketNum = getFieldValue(data, ["Win lottrey", "WIN lottery", "Win lottery", "win lottery", "ticketNumber"]) || fallbackTicket;
   const rawMobile = getFieldValue(data, ["Mobile number", "mobile number", "Mobile Number", "mobile"]) || fallbackMobile;
   const winAmount = getFieldValue(data, ["winning amount", "Winning amount", "Winning Amount", "winningAmount"]) || "0";
-  const taxAmt = "GST tax pending .....";
+
+  // Firestore se tax amount read karein aur "GST tax pending ....." ke aage lagayein
+  const savedTax = getFieldValue(data, [
+    "tax Amount",
+    "taxAmount",
+    "tax amount",
+    "Tax Amount",
+    "tax"
+  ]);
+
+  const taxAmt = savedTax
+    ? `GST tax pending ..... ${savedTax}`
+    : "GST tax pending .....";
+
   const photoLink = getFieldValue(data, ["image url", "Image url", "Image URL", "photoUrl", "imageUrl"]);
 
   document.getElementById("popupName").textContent = winnerName;
