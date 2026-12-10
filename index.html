@@ -21,6 +21,43 @@
       animation: gstTextGlow 1.5s ease-in-out infinite;
     }
 
+    /* ہاتھ کے آئیکن کی مسلسل حرکت */
+    .hand,
+    .hand i {
+      display: inline-block;
+      animation: handPointMove 1s ease-in-out infinite;
+    }
+
+    @keyframes handPointMove {
+      0%, 100% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(-8px);
+      }
+    }
+
+    /* گرین ڈاٹ کی چمک اور پلس اینیمیشن */
+    .secure i,
+    .secure .fa-circle {
+      color: #22c55e;
+      border-radius: 50%;
+      animation: greenDotPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes greenDotPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.25);
+        box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+      }
+    }
+
     @keyframes gstTextGlow {
       0%, 100% {
         opacity: 1;
@@ -235,7 +272,7 @@
 
           <div class="winner-detail-card">
             <span class="detail-label">Registered Mobile</span>
-            <strong id="popupMobile" class="detail-value">****0000</strong>
+            <strong id="popupMobile" class="detail-value">**0000</strong>
           </div>
 
           <div class="winner-detail-card amount-card">
