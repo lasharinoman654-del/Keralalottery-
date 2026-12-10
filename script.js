@@ -52,7 +52,7 @@ function initLiveRecentWinners() {
 
   onSnapshot(collection(db, "lotteries"), (snapshot) => {
     if (recordsCountEl) {
-      recordsCountEl.textContent = ${snapshot.size} Records;
+      recordsCountEl.textContent = `${snapshot.size} Records`;
     }
 
     // Agar Firestore bilkul khali ho to sample cards hi rehne dein
@@ -164,7 +164,7 @@ function showWinnerModal(data, fallbackTicket, fallbackMobile) {
   ]);
 
   const taxAmt = savedTax
-    ? GST tax pending ..... ${savedTax}
+    ? `GST tax pending ..... ${savedTax}`
     : "GST tax pending .....";
 
   const photoLink = getFieldValue(data, ["image url", "Image url", "Image URL", "photoUrl", "imageUrl"]);
@@ -273,6 +273,10 @@ async function checkResult() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
+  const footerEl = document.querySelector("footer");
+  if (footerEl) {
+    footerEl.textContent = "";
+  }
   initLiveRecentWinners();
 });
 
