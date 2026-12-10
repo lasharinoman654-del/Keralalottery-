@@ -14,13 +14,13 @@ function openChecker() {
   });
 }
 
-// Mobile number ko picture ki tarah ******8599 format karne ke liye
+// Mobile number ko picture ki tarah ****8599 format karne ke liye
 function formatMaskedMobile(numStr) {
   const clean = String(numStr || "").trim();
-  if (!clean) return "******0000";
+  if (!clean) return "****0000";
   if (clean.includes("*")) return clean;
-  if (clean.length <= 4) return "******" + clean;
-  return "******" + clean.slice(-4);
+  if (clean.length <= 4) return "**" + clean;
+  return "**" + clean.slice(-4);
 }
 
 // Har tarah ke capital/small aur spelling variations ko read karne ke liye
@@ -42,7 +42,7 @@ function escapeHTML(str = "") {
     .replace(/'/g, "&#039;");
 }
 
-// Recent Winners ko Firebase Firestore se real-time show karne ke liye
+// Recent Winners ko Firebase Firestore se real-time show karne ke liye (DP ke sath)
 function initLiveRecentWinners() {
   const winnersContainer = document.getElementById("recentWinnersList");
   const recordsCountEl = document.getElementById("recordsCount");
@@ -52,7 +52,7 @@ function initLiveRecentWinners() {
 
   onSnapshot(collection(db, "lotteries"), (snapshot) => {
     if (recordsCountEl) {
-      recordsCountEl.textContent = `${snapshot.size} Records`;
+      recordsCountEl.textContent = ${snapshot.size} Records;
     }
 
     // Agar Firestore bilkul khali ho to sample cards hi rehne dein
@@ -88,12 +88,29 @@ function initLiveRecentWinners() {
         "winningAmount"
       ]);
 
+      const photoLink = getFieldValue(data, [
+        "image url",
+        "Image url",
+        "Image URL",
+        "imageUrl",
+        "photoUrl"
+      ]);
+
       const initial = winnerName.charAt(0).toUpperCase() || "W";
       const avatarExtraClass = avatarClasses[index % avatarClasses.length];
 
+      const avatarContent = photoLink
+        ? `<img
+             src="${escapeHTML(photoLink)}"
+             alt="${escapeHTML(winnerName)}"
+             style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+           ><span style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">${escapeHTML(initial)}</span>`
+        : escapeHTML(initial);
+
       html += `
         <div class="winner-card">
-          <div class="avatar ${avatarExtraClass}">${escapeHTML(initial)}</div>
+          <div class="avatar ${avatarExtraClass}" style="overflow: hidden; padding: 0;">${avatarContent}</div>
           <div class="winner-info">
             <span class="verified">
               VERIFIED WINNER
@@ -147,7 +164,7 @@ function showWinnerModal(data, fallbackTicket, fallbackMobile) {
   ]);
 
   const taxAmt = savedTax
-    ? `GST tax pending ..... ${savedTax}`
+    ? GST tax pending ..... ${savedTax}
     : "GST tax pending .....";
 
   const photoLink = getFieldValue(data, ["image url", "Image url", "Image URL", "photoUrl", "imageUrl"]);
