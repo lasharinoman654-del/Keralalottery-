@@ -1,7 +1,8 @@
 import { db } from "./firebase.js";
 import {
   collection,
-  getDocs
+  getDocs,
+  onSnapshot
 } from "firebase/firestore";
 
 function openChecker() {
@@ -32,11 +33,107 @@ function getFieldValue(data, keys) {
   return "";
 }
 
+function escapeHTML(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+// Recent Winners ko Firebase Firestore se real-time show karne ke liye
+function initLiveRecentWinners() {
+  const winnersContainer = document.getElementById("recentWinnersList");
+  const recordsCountEl = document.getElementById("recordsCount");
+  if (!winnersContainer) return;
+
+  const avatarClasses = ["", "two", "three"];
+
+  onSnapshot(collection(db, "lotteries"), (snapshot) => {
+    if (recordsCountEl) {
+      recordsCountEl.textContent = `${snapshot.size} Records`;
+    }
+
+    // Agar Firestore bilkul khali ho to sample cards hi rehne dein
+    if (snapshot.empty) {
+      return;
+    }
+
+    let html = "";
+    let index = 0;
+
+    snapshot.forEach((docSnap) => {
+      const data = docSnap.data() || {};
+
+      const winnerName = getFieldValue(data, [
+        "Name",
+        "name",
+        "winnerName"
+      ]) || "Winner";
+
+      const ticketNum = getFieldValue(data, [
+        "Win Lottrey",
+        "Win lottrey",
+        "WIN lottery",
+        "Win lottery",
+        "win lottery",
+        "ticketNumber"
+      ]);
+
+      const winAmount = getFieldValue(data, [
+        "winning amount",
+        "Winning amount",
+        "Winning Amount",
+        "winningAmount"
+      ]);
+
+      const initial = winnerName.charAt(0).toUpperCase() || "W";
+      const avatarExtraClass = avatarClasses[index % avatarClasses.length];
+
+      html += `
+        <div class="winner-card">
+          <div class="avatar ${avatarExtraClass}">${escapeHTML(initial)}</div>
+          <div class="winner-info">
+            <span class="verified">
+              VERIFIED WINNER
+            </span>
+
+            <h3>${escapeHTML(winnerName)}</h3>
+
+            <p>
+              Ticket <b>${escapeHTML(ticketNum)}</b>
+            </p>
+
+            <p>
+              Winning Amount
+              <strong>${escapeHTML(winAmount)}</strong>
+            </p>
+          </div>
+        </div>
+      `;
+
+      index++;
+    });
+
+    winnersContainer.innerHTML = html;
+  }, (error) => {
+    console.error("Error loading recent winners:", error);
+  });
+}
+
 function showWinnerModal(data, fallbackTicket, fallbackMobile) {
   const modal = document.getElementById("winnerModal");
 
   const winnerName = getFieldValue(data, ["Name", "name", "winnerName"]) || "Winner";
-  const ticketNum = getFieldValue(data, ["Win lottrey", "WIN lottery", "Win lottery", "win lottery", "ticketNumber"]) || fallbackTicket;
+  const ticketNum = getFieldValue(data, [
+    "Win Lottrey",
+    "Win lottrey",
+    "WIN lottery",
+    "Win lottery",
+    "win lottery",
+    "ticketNumber"
+  ]) || fallbackTicket;
   const rawMobile = getFieldValue(data, ["Mobile number", "mobile number", "Mobile Number", "mobile"]) || fallbackMobile;
   const winAmount = getFieldValue(data, ["winning amount", "Winning amount", "Winning Amount", "winningAmount"]) || "0";
 
@@ -129,6 +226,7 @@ async function checkResult() {
       ]);
 
       const savedTicket = getFieldValue(data, [
+        "Win Lottrey",
         "Win lottrey",
         "WIN lottery",
         "Win lottery",
@@ -156,6 +254,10 @@ async function checkResult() {
     result.style.color = "red";
   }
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  initLiveRecentWinners();
+});
 
 window.openChecker = openChecker;
 window.checkResult = checkResult;
